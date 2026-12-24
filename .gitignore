@@ -1,0 +1,10 @@
+data/*
+!data/.gitkeep
+
+outputs/*
+!outputs/.gitkeep
+
+.venv/
+__pycache__/
+*.duckdb
+*.db
