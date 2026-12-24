@@ -148,3 +148,24 @@ The Power BI report contains three pages:
 - Confirm the Power BI file opens and its source path is valid.
 - Remove personal absolute paths, credentials, tokens, and unnecessary local files.
 - Do not commit confidential or restricted source data unless the challenge owner explicitly permits it.
+
+# WARNING - Data Requirements
+
+The cleaned transaction dataset (`fact_transactions.csv`), containing approximately 2.4 million records, is not included in this repository due to its large file size (approximately 247 MB).
+
+To use the Power BI dashboard, you must first generate this file by running the data cleaning notebook:
+
+`notebooks/02_data_cleaning.ipynb`
+
+The notebook exports the cleaned dataset to:
+
+`outputs/fact_transactions.csv`
+
+Once generated:
+
+1. Open the Power BI file (`.pbix`).
+2. Go to **Transform Data → Data Source Settings**.
+3. Update the source path to the locally generated `outputs/fact_transactions.csv`.
+4. Apply changes and refresh the report.
+
+**Note:** The dashboard depends on this dataset. Without it, the report cannot display the complete transaction metrics and visualizations.
